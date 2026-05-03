@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "My Brain Is Full Crew"
+version = "1.0.0"
+id = "artifacts/brain-crew"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 24614
+
+[services.development]
+run = "pnpm --filter @workspace/brain-crew run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/brain-crew", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/brain-crew", "run", "serve" ]
+
+[services.env]
+PORT = "24614"
+BASE_PATH = "/"
